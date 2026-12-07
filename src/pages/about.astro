@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { business } from '../data/business';
+import visitImg from '../assets/images/gallery-4.webp';
+
+const ways = [
+  { title: 'Diagnose first', text: 'Every fault is checked before any repair starts, so you pay for the fix that is needed.' },
+  { title: 'Your approval first', text: 'We do not start repairs until you approve the estimate. You decide.' },
+  { title: 'Written warranty', text: 'Warranties are confirmed in writing on your final invoice, not as verbal promises.' },
+];
+---
+<Layout title="About | Appliance Repair Chennai" description="Appliance Repair Chennai is an independent, Udyam-registered washing machine repair business based in Madhavaram, Chennai.">
+  <PageHead crumb="About" title="An independent repair service in Madhavaram" lede={`${business.name} is an independent repair business. We repair washing machines across Chennai, and we work independently of every appliance brand.`} />
+
+  <Section title="Business details">
+    <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:items-start">
+      <dl class="grid gap-4 rounded-[22px] border border-line bg-paper px-5 py-6 sm:px-7">
+        <div><dt class="text-[.85rem] text-ink-2">Udyam Registration</dt><dd class="mt-0.5 font-semibold">{business.udyam}</dd></div>
+        <div><dt class="text-[.85rem] text-ink-2">Location</dt><dd class="mt-0.5 font-semibold">{business.address}</dd></div>
+        <div><dt class="text-[.85rem] text-ink-2">Service area</dt><dd class="mt-0.5 font-semibold">{business.serviceArea}</dd></div>
+      </dl>
+      <figure class="rv relative overflow-hidden rounded-[22px]">
+        <Picture src={visitImg} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 540px, 92vw" alt="Illustration of a technician kneeling beside a front-load washing machine" class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="absolute bottom-2.5 left-2.5 rounded-full bg-ink/80 px-2.5 py-1 text-[.74rem] text-cotton">AI-generated illustration</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section title="Clear, fair and accountable" lede="How we work on every visit." tone="paper">
+    <ul class="mt-8 grid gap-3 lg:grid-cols-3">
+      {ways.map((w) => (
+        <li class="rv rounded-[22px] border border-line bg-cotton px-5 py-6"><h3 class="text-[1.25rem]">{w.title}</h3><p class="mt-2 text-ink-2">{w.text}</p></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Washing machines are our main service" lede="We also repair air conditioners, RO purifiers, fridges, dishwashers and microwaves, across all major brands." />
+
+  <FinalCta />
+</Layout>

@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+import { business, tel, waLink } from '../data/business';
+// Clock dial: the 24-hour ring with the opening window highlighted.
+const R = 40, C = 2 * Math.PI * R;
+const arc = ((business.closeHour - business.openHour) / 24) * C;
+const startDeg = (business.openHour / 24) * 360 - 90;
+const tile = 'rv bento-tile relative overflow-hidden rounded-[24px] border border-line bg-paper p-5 sm:p-6';
+---
+<div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-6 lg:gap-4">
+
+  <!-- Call / WhatsApp -->
+  <div class="rv bento-tile on-dark relative overflow-hidden rounded-[24px] bg-ink p-5 text-cotton sm:col-span-2 sm:p-7 lg:col-span-4">
+    <svg class="pointer-events-none absolute -right-10 -bottom-16 size-64 text-ink-4 opacity-70 bento-spin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="26 4.5"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <p class="relative flex items-center gap-2 text-[.9rem] text-mist"><Icon name="phone" class="size-4 text-marigold" />Talk to us directly</p>
+    <a href={tel} class="relative mt-2 inline-flex min-h-11 items-center text-[clamp(1.9rem,8vw,3rem)] font-extrabold tracking-[-.03em] text-cotton no-underline hover:text-marigold-hi">{business.phoneDisplay}</a>
+    <div class="relative mt-5 grid gap-3 sm:flex">
+      <a class="btn btn-call" href={tel}><Icon name="phone" />Call now</a>
+      <a class="btn bg-[#0B5D33] text-white hover:bg-[#0E7340]" href={waLink()} data-wa-open><Icon name="whatsapp" />WhatsApp us</a>
+    </div>
+  </div>
+
+  <!-- Live hours dial -->
+  <div class:list={[tile, 'flex items-center gap-5 lg:col-span-2 lg:flex-col lg:items-start']}>
+    <svg class="size-28 shrink-0 lg:size-32" viewBox="0 0 100 100" role="img" aria-label={`Open every day from ${business.hours}`}>
+      <circle cx="50" cy="50" r={R} fill="none" stroke="#EFE9DD" stroke-width="9" />
+      <circle cx="50" cy="50" r={R} fill="none" stroke="#F4B52E" stroke-width="9" stroke-linecap="round" stroke-dasharray={`${arc} ${C}`} transform={`rotate(${startDeg} 50 50)`} />
+      <g data-dial-hand class="dial-hand" style="transform: rotate(0deg)">
+        <line x1="50" y1="50" x2="50" y2="17" stroke="#0F2233" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <circle cx="50" cy="50" r="5" fill="#0F2233" />
+    </svg>
+    <div>
+      <p class="text-[.85rem] text-ink-2">Opening hours</p>
+      <p class="mt-1 text-[1.15rem] leading-tight font-bold">Every day<br />{business.hours}</p>
+      <p class="mt-3 flex flex-wrap items-center gap-2"><span class="status" data-status="short">Every day</span><span class="text-[.85rem] text-ink-2" data-dial-time></span></p>
+    </div>
+  </div>
+
+  <!-- Address -->
+  <a href={business.mapsUrl} target="_blank" rel="noopener" class:list={[tile, 'group block text-ink no-underline sm:col-span-2 lg:col-span-3']}>
+    <svg class="pointer-events-none absolute inset-0 size-full text-[#EFE9DD]" preserveAspectRatio="xMidYMid slice" viewBox="0 0 300 160" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M-10 120 C60 110 90 60 160 70 S260 30 320 40"/><path d="M200 -10 L230 170"/><path d="M-10 40 L120 30 L150 170"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M40 -10 L60 170"/><path d="M-10 80 L320 95"/><path d="M270 -10 L250 170"/></g>
+    </svg>
+    <span class="relative flex items-start gap-4">
+      <span class="bento-pin grid size-12 shrink-0 place-items-center rounded-full bg-marigold text-ink shadow-[0_10px_20px_-10px_rgb(138_87_0/.8)]"><Icon name="pin" class="size-6" /></span>
+      <span>
+        <span class="block text-[.85rem] text-ink-2">Based in Madhavaram</span>
+        <span class="mt-1 block font-bold">{business.address}</span>
+        <span class="mt-3 inline-flex min-h-11 items-center gap-1.5 font-bold underline">Open in Maps<Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" /></span>
+      </span>
+    </span>
+  </a>
+
+  <!-- Service area -->
+  <div class:list={[tile, 'flex items-center gap-4 lg:col-span-3 lg:flex-col lg:items-start lg:justify-center']}>
+    <span class="grid size-12 shrink-0 place-items-center rounded-full bg-suds"><Icon name="house" class="size-6" /></span>
+    <div>
+      <p class="text-[.85rem] text-ink-2">Service area</p>
+      <p class="mt-0.5 text-[1.15rem] font-bold">{business.serviceArea}</p>
+      <p class="text-[.92rem] text-ink-2">Technician visits your home</p>
+    </div>
+  </div>
+
+  <!-- Udyam badge -->
+  <div class:list={[tile, 'flex items-center gap-4 sm:col-span-2 lg:col-span-6']}>
+    <span class="bento-badge grid size-12 shrink-0 place-items-center rounded-full bg-[#DFF1E6] text-ok"><Icon name="shield" class="size-6" /></span>
+    <div class="min-w-0">
+      <p class="text-[.85rem] text-ink-2">Udyam-registered business (MSME), Government of India</p>
+      <p class="mt-0.5 font-bold tracking-[.02em] [overflow-wrap:anywhere]">{business.udyam}</p>
+    </div>
+    <p class="ml-auto hidden max-w-[22em] text-right text-[.9rem] text-ink-2 lg:block">Independent service provider. Not affiliated with any appliance manufacturer.</p>
+  </div>
+</div>

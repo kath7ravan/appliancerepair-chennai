@@ -1,0 +1,12 @@
+---
+interface Props { crumb: string; title: string; lede?: string }
+const { crumb, title, lede } = Astro.props;
+---
+<section class="pt-9 pb-2 lg:pt-16">
+  <div class="mx-auto max-w-[1160px] px-5 sm:px-7 lg:px-10">
+    <nav aria-label="Breadcrumb" class="mb-3.5 text-[.9rem] text-ink-2"><a href="/" class="inline-flex min-h-11 items-center text-ink-2 underline">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{crumb}</span></nav>
+    <h1 class="max-w-[16ch] text-[clamp(2.4rem,10vw,4.2rem)] leading-none font-extrabold tracking-[-.035em]">{title}</h1>
+    {lede && <p class="mt-4 max-w-[36em] text-[clamp(1.06rem,3.6vw,1.25rem)] text-ink-2">{lede}</p>}
+    <slot />
+  </div>
+</section>

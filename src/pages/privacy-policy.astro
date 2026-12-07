@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import { business, tel, mailto } from '../data/business';
+---
+<Layout title="Privacy Policy | Appliance Repair Chennai" description="How Appliance Repair Chennai handles enquiries, analytics and cookies on this website.">
+  <PageHead crumb="Privacy policy" title="Privacy Policy" lede="Last updated: December 2026" />
+  <div class="mx-auto max-w-[1160px] px-5 pb-16 sm:px-7 lg:px-10 lg:pb-24">
+    <article class="prose-legal max-w-[720px]">
+      <h2>1. Introduction</h2>
+      <p>{business.name} ("we", "us" or "our") operates this website. We are committed to protecting your privacy and to giving you a positive experience on our website and when you use our services.</p>
+
+      <h2>2. Information we collect</h2>
+      <p><strong>Enquiries.</strong> This website does not store the details you type into the contact form. When you submit it, the message opens in your own email app, and you choose whether to send it. Your information is then handled under your email provider's privacy policy.</p>
+      <p><strong>Phone calls.</strong> When you call us, we use your number and the details you give only to arrange and carry out your repair.</p>
+      <p><strong>Analytics and advertising.</strong> We use Google Tag Manager to understand how the website is used and to measure the results of our Google Ads. It may collect the pages you visit, how you interact with content (for example, tapping a call button), your device type and browser, and your general location (city or country level).</p>
+
+      <h2>3. How we use your information</h2>
+      <ul>
+        <li>To respond to your service enquiries</li>
+        <li>To improve our website and services</li>
+        <li>To understand visitor behaviour and preferences</li>
+        <li>To measure how well our advertising works</li>
+        <li>To provide customer support</li>
+        <li>To send service updates, if you have asked for them</li>
+      </ul>
+
+      <h2>4. Third-party services</h2>
+      <ul>
+        <li><strong>Google Tag Manager and Google Ads:</strong> website analytics and ad measurement. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>.</li>
+        <li><strong>Google Maps:</strong> only if you tap "Open in Maps", which takes you to Google Maps.</li>
+        <li><strong>WhatsApp:</strong> only if you choose to message us. The message you send, your WhatsApp name and number are handled under <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp's Privacy Policy</a>.</li>
+        <li><strong>Email providers:</strong> your email app, when you send an enquiry.</li>
+      </ul>
+      <p>Fonts and images on this website are served from our own host, not from third parties.</p>
+
+      <h2>5. Cookies and tracking</h2>
+      <p>Our website may use cookies through Google Tag Manager to track your interactions. You can control cookies in your browser settings, and you can manage personalised ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ad Settings</a>. Turning cookies off may affect some features of the website.</p>
+
+      <h2>6. Data security</h2>
+      <p>We take reasonable precautions to protect your information. No internet transmission is completely secure, so you use the website with that risk in mind.</p>
+
+      <h2>7. Your rights</h2>
+      <p>You may ask us to:</p>
+      <ul>
+        <li>tell you what personal data we hold about you</li>
+        <li>correct inaccurate data</li>
+        <li>delete your data, where applicable</li>
+        <li>withdraw consent for data collection at any time</li>
+      </ul>
+
+      <h2>8. Children's privacy</h2>
+      <p>Our website is not intended for children under 13. We do not knowingly collect personal information from them. If we learn that we have, we will delete it.</p>
+
+      <h2>9. Changes to this policy</h2>
+      <p>We may update this policy from time to time. Updates will be posted on this page with a new "Last updated" date.</p>
+
+      <h2>10. Contact us</h2>
+      <ul>
+        <li><strong>Phone:</strong> <a href={tel}>{business.phoneDisplay}</a></li>
+        <li><strong>Email:</strong> <a href={mailto}>{business.email}</a></li>
+        <li><strong>Address:</strong> {business.address}</li>
+      </ul>
+
+      <p class="mt-9 rounded-2xl bg-marigold/25 px-5 py-4"><strong>Important:</strong> By using our website, you agree to this Privacy Policy. If you do not agree, please do not use the website or our services.</p>
+    </article>
+  </div>
+</Layout>

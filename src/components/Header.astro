@@ -1,0 +1,41 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { business, tel } from '../data/business';
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const norm = (p: string) => p.replace(/\/(index\.html)?$/, '') || '/';
+const isCurrent = (href: string) => norm(Astro.url.pathname) === norm(href);
+---
+<a href="#main" class="absolute left-3 -top-16 z-[100] rounded-xl bg-ink px-4 py-3 text-cotton focus:top-3">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-line bg-cotton">
+  <div class="mx-auto flex min-h-16 max-w-[1160px] items-center justify-between gap-3 px-5 sm:px-7 lg:px-10">
+    <Logo />
+    <ul class="hidden items-center gap-7 lg:flex">
+      {nav.map((n) => (
+        <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined} class="border-b-2 border-transparent py-2 font-semibold no-underline hover:border-marigold aria-[current=page]:border-marigold">{n.label}</a></li>
+      ))}
+    </ul>
+    <a class="btn btn-call hidden !min-h-[46px] !px-5 !text-[.98rem] lg:inline-flex" href={tel}><Icon name="phone" />{business.phoneDisplay}</a>
+    <button type="button" class="menu-btn inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-ink px-[18px] font-bold text-cotton lg:hidden" aria-expanded="false" aria-controls="drawer">
+      <span class="grid gap-1" aria-hidden="true"><i class="bar block h-0.5 w-4 rounded bg-current transition-transform duration-300"></i><i class="bar block h-0.5 w-4 rounded bg-current transition-transform duration-300"></i></span>
+      <span class="menu-label">Menu</span>
+    </button>
+  </div>
+  <nav id="drawer" class="border-t border-line bg-cotton px-5 pt-2 pb-5 lg:hidden" hidden aria-label="Main">
+    {nav.map((n) => (
+      <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined} class="flex min-h-14 items-center justify-between border-b border-line text-[1.3rem] font-bold no-underline aria-[current=page]:text-amber">
+        {n.label}<Icon name="arrow" />
+      </a>
+    ))}
+    <a class="btn btn-call mt-4 w-full" href={tel}><Icon name="phone" />Call {business.phoneDisplay}</a>
+  </nav>
+</header>
+<style>
+  .menu-btn[aria-expanded='true'] .bar:first-child { transform: translateY(3px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .bar:last-child { transform: translateY(-3px) rotate(-45deg); }
+</style>

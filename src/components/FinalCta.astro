@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { business, tel, waLink } from '../data/business';
+---
+<section class="px-5 pb-16 sm:px-7 lg:px-10 lg:pb-24">
+  <div class="relative mx-auto max-w-[1080px] [&_:focus-visible]:outline-ink overflow-hidden rounded-[32px] bg-marigold px-6 py-10 text-center text-ink lg:px-10 lg:py-16">
+    <svg class="pointer-events-none absolute inset-0 size-full opacity-40" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 200">
+      <g fill="none" stroke="#0F2233" stroke-opacity=".18" stroke-width="1.5">
+        <circle cx="30" cy="40" r="18"/><circle cx="62" cy="20" r="7"/><circle cx="360" cy="160" r="26"/><circle cx="322" cy="186" r="9"/><circle cx="385" cy="110" r="6"/><circle cx="18" cy="170" r="10"/>
+      </g>
+    </svg>
+    <h2 class="relative text-[clamp(2rem,9vw,3.4rem)]">Washing machine not working?</h2>
+    <p class="relative mx-auto mt-3 max-w-[30em]">Call now to book a visit. Same-day slots depend on area and availability.</p>
+    <div class="relative mt-6 grid gap-3 sm:flex sm:justify-center">
+      <a class="btn btn-shine bg-ink text-cotton hover:bg-[#1C3A55]" href={tel}><Icon name="phone" />Call {business.phoneDisplay}</a>
+      <a class="btn bg-paper text-[#0B5D33] hover:bg-[#E3F6EA]" href={waLink()} data-wa-open><Icon name="whatsapp" />WhatsApp us</a>
+    </div>
+    <p class="relative mt-4 text-[.92rem]">Open every day, {business.hours}, Chennai time</p>
+  </div>
+</section>

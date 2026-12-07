@@ -1,0 +1,11 @@
+---
+interface Props { id?: string; title: string; lede?: string; tone?: 'cotton' | 'paper' }
+const { id, title, lede, tone = 'cotton' } = Astro.props;
+---
+<section id={id} class:list={['py-16 lg:py-24', tone === 'paper' && 'border-y border-line bg-paper']}>
+  <div class="mx-auto max-w-[1160px] px-5 sm:px-7 lg:px-10">
+    <h2 class="max-w-[18ch] text-[clamp(2rem,8vw,3.25rem)]">{title}</h2>
+    {lede && <p class="mt-4 max-w-[36em] text-[clamp(1.06rem,3.6vw,1.2rem)] text-ink-2">{lede}</p>}
+    <slot />
+  </div>
+</section>

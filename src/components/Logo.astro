@@ -1,0 +1,18 @@
+---
+import { business } from '../data/business';
+interface Props { sub?: string; dark?: boolean }
+const { sub = 'Washing machine repair at home', dark = false } = Astro.props;
+// Built from HTML layers (not SVG internals) so every animation runs on the GPU.
+---
+<a href="/" class:list={['logo-link flex items-center gap-2.5 no-underline font-extrabold text-[1rem] sm:text-[1.06rem] tracking-[-.02em] leading-[1.05]', dark ? 'text-cotton' : 'text-ink']}>
+  <span class:list={['logo relative grid size-10 shrink-0 place-items-center rounded-[11px] bg-ink', dark && 'ring-1 ring-ink-4']} aria-hidden="true">
+    <span class="relative mt-[2px] block size-6 overflow-hidden rounded-full bg-suds">
+      <span class="logo-water absolute bottom-0 left-0 h-[10px] w-[48px]"></span>
+      <span class="logo-bubble absolute bottom-[3px] left-[7px] size-[3px] rounded-full bg-white"></span>
+      <span class="logo-bubble b2 absolute bottom-[2px] left-[14px] size-[2px] rounded-full bg-white"></span>
+      <span class="absolute top-[4px] left-[5px] size-[4px] rounded-full bg-white/90"></span>
+    </span>
+    <svg class="logo-drum absolute inset-0 size-full" viewBox="0 0 64 64"><circle cx="32" cy="33" r="19" fill="none" stroke="#F4B52E" stroke-width="4" stroke-dasharray="22 3.85" /></svg>
+  </span>
+  <span>{business.name}<small class:list={['font-medium text-[.8rem] tracking-normal', dark ? 'block text-[#9FB0C2]' : 'hidden text-ink-2 sm:block']}>{sub}</small></span>
+</a>

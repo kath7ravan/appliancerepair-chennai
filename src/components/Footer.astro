@@ -1,0 +1,50 @@
+---
+import Logo from './Logo.astro';
+import Credit from './Credit.astro';
+import Icon from './Icon.astro';
+import { business, tel, mailto, emailWrapped, waLink } from '../data/business';
+const links = [
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/terms-conditions/', label: 'Terms and conditions' },
+  { href: '/privacy-policy/', label: 'Privacy policy' },
+];
+---
+<footer class="on-dark bg-ink pt-13 pb-32 text-[.95rem] text-mist lg:pb-13">
+  <div class="mx-auto max-w-[1160px] px-5 sm:px-7 lg:px-10">
+    <div class="grid gap-7 lg:grid-cols-[1.2fr_1fr_1fr]">
+      <div>
+        <Logo dark sub={`Udyam Registration No. ${business.udyam}`} />
+        <p class="mt-4 flex gap-3 rounded-2xl bg-ink-3 px-4 py-3.5 text-[#E8EEF4]"><Icon name="shield" class="mt-0.5 size-5 shrink-0 text-marigold" /><span>Independent service provider. Not affiliated with, endorsed by or authorised by any appliance manufacturer.</span></p>
+      </div>
+      <ul class="grid gap-1">
+        <li><a class="foot-row" href={tel}><span class="foot-ic bg-marigold text-ink"><Icon name="phone" class="size-[18px]" /></span><span><small>Call</small>{business.phoneDisplay}</span></a></li>
+        <li><a class="foot-row" href={waLink()} data-wa-open><span class="foot-ic bg-[#0B5D33] text-white"><Icon name="whatsapp" class="size-[18px]" /></span><span><small>WhatsApp</small>Chat with us</span></a></li>
+        <li><a class="foot-row" href={mailto}><span class="foot-ic"><Icon name="mail" class="size-[18px]" /></span><span class="min-w-0"><small>Email</small><span class="[overflow-wrap:anywhere]" set:html={emailWrapped} /></span></a></li>
+        <li><a class="foot-row" href={business.mapsUrl} target="_blank" rel="noopener"><span class="foot-ic"><Icon name="pin" class="size-[18px]" /></span><span><small>Address</small>{business.address}</span></a></li>
+        <li><div class="foot-row"><span class="foot-ic"><Icon name="clock" class="size-[18px]" /></span><span><small>Hours</small>{business.hoursFull}, Chennai time</span></div></li>
+      </ul>
+      <ul class="grid grid-cols-2 border-t border-ink-4 sm:flex sm:flex-wrap sm:gap-x-6 sm:border-0 lg:flex-col lg:gap-1">
+        {links.map((l) => (
+          <li><a class="group flex min-h-[50px] items-center gap-2 border-b border-ink-4 text-cotton no-underline hover:text-marigold-hi sm:min-h-11 sm:border-0" href={l.href}><Icon name="arrow" class="size-4 text-marigold transition-transform group-hover:translate-x-1" />{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="mt-8 flex flex-col gap-3 border-t border-ink-4 pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:pr-24">
+    <p class="text-[.85rem] text-[#9FB0C2]">
+      Photos on this website are AI-generated illustrations. They do not show our technicians or our customers' homes.<br />
+      &copy; {new Date().getFullYear()} {business.name}. All rights reserved.
+    </p>
+    <Credit />
+    </div>
+  </div>
+</footer>
+
+<div id="callbar" class="on-dark fixed inset-x-0 bottom-0 z-50 flex transition-transform duration-300 items-center gap-2.5 bg-ink/95 px-3 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] lg:hidden">
+  <div class="relative min-w-0 flex-1">
+    <span class="cta-pulse" aria-hidden="true"></span>
+    <a class="btn btn-call w-full !min-h-[54px] !px-4 whitespace-nowrap" href={tel}><Icon name="phone" />Call<span class="max-[359px]:hidden">{business.phoneDisplay}</span><span class="min-[360px]:hidden">now</span></a>
+  </div>
+  <a class="wa-fab grid size-[54px] shrink-0 place-items-center rounded-full bg-[#0B5D33] text-white" href={waLink()} data-wa-open aria-label="Chat on WhatsApp"><Icon name="whatsapp" class="size-7" /></a>
+</div>

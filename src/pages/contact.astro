@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { business, tel, mailto, emailWrapped, waLink } from '../data/business';
+---
+<Layout title="Contact | Appliance Repair Chennai" description="Call +91 74484 15515 or email us to book a washing machine repair visit anywhere in Chennai. Hours 9:00 AM to 5:00 PM.">
+  <PageHead crumb="Contact" title="Get your washing machine fixed" lede="Call us for the fastest response. Tell us the make, model and symptoms, and we will confirm the next available visit." />
+
+  <section class="pt-8 pb-16 lg:pb-24">
+    <div class="mx-auto grid max-w-[1160px] gap-8 px-5 *:min-w-0 sm:px-7 lg:grid-cols-2 lg:items-start lg:gap-14 lg:px-10">
+      <div>
+        <p class="status" data-status="long">Open {business.hoursFull.toLowerCase()}</p>
+        <ul class="mt-5 grid gap-3">
+          <li class="flex items-start gap-3.5 rounded-[18px] border border-line bg-paper p-4"><Icon name="phone" class="mt-0.5 size-6 shrink-0 text-amber" /><span><small class="block text-[.85rem] text-ink-2">Phone</small><a class="inline-flex min-h-11 items-center text-[1.06rem] font-bold underline" href={tel}>{business.phoneDisplay}</a></span></li>
+          <li class="flex items-start gap-3.5 rounded-[18px] border border-line bg-paper p-4"><Icon name="whatsapp" class="mt-0.5 size-6 shrink-0 text-[#0B5D33]" /><span><small class="block text-[.85rem] text-ink-2">WhatsApp</small><a class="inline-flex min-h-11 items-center text-[1.06rem] font-bold underline" href={waLink()} data-wa-open>Chat with us on WhatsApp</a></span></li>
+          <li class="flex items-start gap-3.5 rounded-[18px] border border-line bg-paper p-4"><Icon name="mail" class="mt-0.5 size-6 shrink-0 text-amber" /><span class="min-w-0"><small class="block text-[.85rem] text-ink-2">Email</small><a class="inline-flex min-h-11 items-center text-[1.06rem] font-bold underline [overflow-wrap:anywhere]" href={mailto} set:html={emailWrapped} /></span></li>
+          <li class="flex items-start gap-3.5 rounded-[18px] border border-line bg-paper p-4"><Icon name="pin" class="mt-0.5 size-6 shrink-0 text-amber" /><span><small class="block text-[.85rem] text-ink-2">Address</small><strong class="text-[1.06rem]">{business.address}</strong> <a class="inline-flex min-h-11 items-center font-bold whitespace-nowrap underline" href={business.mapsUrl} rel="noopener" target="_blank">Open in Maps</a></span></li>
+          <li class="flex items-start gap-3.5 rounded-[18px] border border-line bg-paper p-4"><Icon name="clock" class="mt-0.5 size-6 shrink-0 text-amber" /><span><small class="block text-[.85rem] text-ink-2">Hours</small><strong class="text-[1.06rem]">{business.hoursFull}, Chennai time.</strong> Same-day visits depend on availability.</span></li>
+          <li class="flex items-start gap-3.5 rounded-[18px] border border-line bg-paper p-4"><Icon name="house" class="mt-0.5 size-6 shrink-0 text-amber" /><span><small class="block text-[.85rem] text-ink-2">Service area</small><strong class="text-[1.06rem]">{business.serviceArea}</strong></span></li>
+        </ul>
+        <div class="mt-5 grid gap-3">
+          <a class="btn btn-call w-full" href={tel}><Icon name="phone" />Call {business.phoneDisplay}</a>
+          <a class="btn btn-wa w-full" href={waLink()} data-wa-open><Icon name="whatsapp" />WhatsApp us</a>
+        </div>
+      </div>
+
+      <form id="enquiry" data-email={business.email} class="grid gap-4 rounded-[22px] border border-line bg-paper px-5 py-6 sm:px-7" novalidate>
+        <div>
+          <h2 class="text-[1.6rem]">Describe your issue</h2>
+          <p class="mt-1.5 text-ink-2">Prefer to write? Fill this in and it opens as an email in your own mail app, ready for you to send.</p>
+        </div>
+        <div class="grid gap-1.5"><label class="font-bold" for="f-name">Your name</label><input class="field-input" id="f-name" name="name" autocomplete="name" required /></div>
+        <div class="grid gap-1.5"><label class="font-bold" for="f-phone">Phone number</label><span class="text-[.85rem] text-ink-2" id="f-phone-hint">So we can call you back</span><input class="field-input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="f-phone-hint" required /></div>
+        <div class="grid gap-1.5"><label class="font-bold" for="f-area">Area in Chennai</label><input class="field-input" id="f-area" name="area" autocomplete="address-level2" placeholder="For example, Anna Nagar" required /></div>
+        <div class="grid gap-1.5"><label class="font-bold" for="f-type">Machine type</label>
+          <select class="field-input" id="f-type" name="type" required>
+            <option value="">Choose one</option><option>Front-load</option><option>Top-load</option><option>Semi-automatic</option><option>Not sure</option>
+          </select>
+        </div>
+        <div class="grid gap-1.5"><label class="font-bold" for="f-model">Make and model</label><span class="text-[.85rem] text-ink-2" id="f-model-hint">Optional</span><input class="field-input" id="f-model" name="model" aria-describedby="f-model-hint" /></div>
+        <div class="grid gap-1.5"><label class="font-bold" for="f-problem">What is the machine doing?</label><textarea class="field-input min-h-[120px] resize-y" id="f-problem" name="problem" required></textarea></div>
+        <button class="btn btn-call w-full" type="submit"><Icon name="mail" />Open in my email app</button>
+        <p id="enquiry-msg" class="hidden rounded-2xl bg-suds px-4 py-3 text-[.95rem]" role="status" aria-live="polite"></p>
+        <p class="text-[.85rem] text-ink-2">Details you type here are not stored on this website. See the <a class="underline" href="/privacy-policy/">Privacy policy</a>.</p>
+      </form>
+    </div>
+  </section>
+</Layout>

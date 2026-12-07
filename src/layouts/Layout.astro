@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import fontUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import { business } from '../data/business';
+
+interface Props { title: string; description: string; noindex?: boolean; schema?: boolean }
+const { title, description, noindex = false, schema = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/index(\.html)?$/, '/'), Astro.site);
+// Optional: set PUBLIC_GTM_ID (e.g. GTM-XXXXXXX) in Hostinger's environment variables to switch on Google Tag Manager.
+const gtm = import.meta.env.PUBLIC_GTM_ID as string | undefined;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: business.name,
+  description: 'Washing machine repair at home across Chennai.',
+  telephone: business.phone,
+  email: business.email,
+  url: Astro.site?.toString(),
+  address: { '@type': 'PostalAddress', streetAddress: business.street, addressLocality: business.locality, postalCode: business.postalCode, addressRegion: business.region, addressCountry: 'IN' },
+  areaServed: { '@type': 'City', name: 'Chennai' },
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '09:00',
+    closes: '17:00',
+  }],
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#F7F4EE" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`@font-face{font-family:'Bricolage Grotesque Variable';font-style:normal;font-display:optional;font-weight:200 800;font-stretch:75% 100%;src:url(${fontUrl}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    {gtm && <script is:inline define:vars={{ gtm }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);</script>}
+    <slot name="head" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  </head>
+  <body data-open={business.openHour} data-close={business.closeHour} data-wa={business.whatsapp}>
+    {gtm && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsApp />
+    <script>import '../scripts/site.js';</script>
+  </body>
+</html>

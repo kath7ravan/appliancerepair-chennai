@@ -1,0 +1,76 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Icon from '../components/Icon.astro';
+import { business, tel, waLink } from '../data/business';
+import motorImg from '../assets/images/gallery-1.webp';
+import partsImg from '../assets/images/gallery-6.webp';
+
+const faults = ['Not spinning or draining', 'Water leaking', 'Loud noise or vibration', 'Error code on the display', 'Door will not open or close', 'Water not filling'];
+const offers = [
+  { title: 'General repairs', text: 'Repair for water inlet issues, motor problems, drum leaks, bearing failures and other mechanical faults.' },
+  { title: 'Trained technicians', text: 'Technicians who work on front-load, top-load and semi-automatic machines across all major brands.' },
+  { title: 'Urgent requests', text: 'Tell us if the repair is urgent. We prioritise urgent requests within working hours, every day from 9:00 AM to 5:00 PM.' },
+  { title: 'Genuine spare parts', text: 'Genuine spare parts. Any warranty on parts is confirmed in writing on your invoice.' },
+  { title: 'Home visit service', text: 'Home diagnosis and repair across Chennai. Any visit charge is confirmed before you book.' },
+  { title: 'Written warranty', text: 'Warranty terms are confirmed in writing on your final invoice, with transparent pricing and no hidden charges.' },
+];
+const steps = [
+  { title: 'Call and describe the fault', text: 'Give the make, model and symptoms.' },
+  { title: 'Technician visits your home', text: 'The fault is diagnosed on site, and the estimate is shared before any work.' },
+  { title: 'Repaired and explained', text: 'Work begins only after you approve. The result is explained before the technician leaves.' },
+];
+---
+<Layout title="Washing Machine Repair Services in Chennai | Appliance Repair Chennai" description="Washing machine repair in Chennai for front-load, top-load and semi-automatic machines, done at your home. Faults we fix and how a repair works.">
+  <PageHead crumb="Services" title="Washing machine repair in Chennai" lede="Repairs for front-load, top-load and semi-automatic machines, done at your home. We also service air conditioners, RO purifiers, fridges, dishwashers and microwaves.">
+    <div class="mt-7 grid gap-3 sm:flex">
+      <a class="btn btn-call" href={tel}><Icon name="phone" />Call {business.phoneDisplay}</a>
+      <a class="btn btn-wa" href={waLink()} data-wa-open><Icon name="whatsapp" />WhatsApp us</a>
+    </div>
+  </PageHead>
+
+  <Section title="Typical faults we fix">
+    <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:items-center">
+      <ul class="grid gap-2.5">
+        {faults.map((f) => (
+          <li class="rv flex min-h-14 items-center gap-3 rounded-2xl border border-line bg-paper px-4 font-semibold"><Icon name="check" class="size-6 shrink-0 text-ok" />{f}</li>
+        ))}
+      </ul>
+      <figure class="rv relative overflow-hidden rounded-[22px]">
+        <Picture src={motorImg} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 540px, 92vw" alt="Illustration of a technician working on a washing machine motor" class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="absolute bottom-2.5 left-2.5 rounded-full bg-ink/80 px-2.5 py-1 text-[.74rem] text-cotton">AI-generated illustration</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section title="What we offer" lede="Repair that fits your machine and your schedule." tone="paper">
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {offers.map((o) => (
+        <li class="rv rounded-[22px] border border-line bg-cotton px-5 py-6"><h3 class="text-[1.25rem]">{o.title}</h3><p class="mt-2 text-ink-2">{o.text}</p></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="How a repair works" lede="Know the cost before any work starts.">
+    <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:items-center">
+      <ol class="grid gap-3">
+        {steps.map((s, i) => (
+          <li class="rv grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-[22px] border border-line bg-paper px-5 py-5">
+            <span class="row-span-2 grid size-12 place-items-center rounded-full bg-marigold text-xl font-extrabold" aria-hidden="true">{i + 1}</span>
+            <h3 class="self-center text-[1.2rem]"><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
+            <p class="text-ink-2">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <figure class="rv relative overflow-hidden rounded-[22px]">
+        <Picture src={partsImg} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 540px, 92vw" alt="Illustration of a technician with a tool bag beside a front-load washing machine while the homeowner stands nearby" class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="absolute bottom-2.5 left-2.5 rounded-full bg-ink/80 px-2.5 py-1 text-[.74rem] text-cotton">AI-generated illustration</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <FinalCta />
+</Layout>

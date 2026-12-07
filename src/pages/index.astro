@@ -1,0 +1,184 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Section from '../components/Section.astro';
+import FinalCta from '../components/FinalCta.astro';
+import BusinessBento from '../components/BusinessBento.astro';
+import MachineTypes from '../components/MachineTypes.astro';
+import { business, tel, waLink } from '../data/business';
+import heroImg from '../assets/images/hero-banner.webp';
+import motorImg from '../assets/images/gallery-1.webp';
+import diagImg from '../assets/images/gallery-2.webp';
+import approveImg from '../assets/images/gallery-6.webp';
+
+const faults = [
+  { icon: 'spin', title: 'Not spinning or draining', text: 'Water left in the drum, clothes still soaked after the cycle.' },
+  { icon: 'drop', title: 'Water leaking', text: 'Water under the machine, at the door or from the hoses.' },
+  { icon: 'noise', title: 'Loud noise or vibration', text: 'Banging or rattling during the spin, or the machine moving.' },
+  { icon: 'error', title: 'Error code on the display', text: 'The cycle stops and a code or blinking light appears.' },
+  { icon: 'door', title: 'Door will not open or close', text: 'The door stays locked, or the machine will not start because of it.' },
+  { icon: 'tap', title: 'Water not filling', text: 'The drum stays dry or fills very slowly.' },
+] as const;
+
+const steps = [
+  { title: 'Call and describe the fault', text: 'Give the make, model and symptoms. We confirm any visit charge before booking.' },
+  { title: 'Technician visits your home', text: 'The fault is diagnosed on site, and the estimate is shared before any work.' },
+  { title: 'Repaired and explained', text: 'Work begins only after you approve. The result is explained before the technician leaves.' },
+];
+
+const promises = [
+  { title: 'Upfront visit charge', text: 'Any call-out charge is confirmed before we arrange a visit. No hidden fees.' },
+  { title: 'Written estimate', text: 'The technician inspects the machine and gives you a written estimate.' },
+  { title: 'Your approval first', text: 'No repair starts until you approve. You are under no obligation to go ahead.' },
+  { title: 'Genuine spare parts', text: 'Any warranty on parts is confirmed in writing on your invoice.' },
+  { title: 'Written warranty', text: 'Warranty terms and duration are written on your final invoice, not promised verbally.' },
+];
+
+const types = [
+  { icon: 'front', label: 'Front-load' },
+  { icon: 'top', label: 'Top-load' },
+  { icon: 'semi', label: 'Semi-automatic' },
+] as const;
+---
+<Layout
+  title="Washing Machine Repair in Chennai at Home | Appliance Repair Chennai"
+  description="Washing machine repair at your home across Chennai. Front-load, top-load and semi-automatic. Diagnosis first, and no repair starts until you approve the estimate. Call +91 74484 15515."
+  schema
+>
+  <!-- Hero -->
+  <section class="overflow-hidden pt-7 pb-14 lg:pt-14 lg:pb-24">
+    <div class="mx-auto grid max-w-[1160px] gap-9 px-5 sm:px-7 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-14 lg:px-10">
+      <div>
+        <p class="status" data-status="long">Open {business.hoursFull.toLowerCase()}</p>
+        <h1 class="mt-5 text-[clamp(2.6rem,11.5vw,5rem)] lg:text-[4.4rem] leading-[.98] font-extrabold tracking-[-.035em]">
+          Washing machine repair at your doorstep in Chennai
+        </h1>
+        <p class="mt-5 max-w-[34em] text-[clamp(1.06rem,3.6vw,1.25rem)] text-ink-2">
+          Front-load, top-load and semi-automatic machines. We find the fault first, share the estimate, and start work only after you say yes.
+        </p>
+        <div class="mt-7 grid gap-3 sm:flex sm:flex-wrap">
+          <a class="btn btn-call" href={tel} data-hero-cta><Icon name="phone" />Call {business.phoneDisplay}</a>
+          <a class="btn btn-wa" href={waLink()} data-wa-open><Icon name="whatsapp" />WhatsApp us</a>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[.95rem] text-ink-2">
+          <li class="flex items-center gap-2"><Icon name="clock" class="size-[18px] text-amber" />{business.hoursFull}</li>
+          <li class="flex items-center gap-2"><Icon name="pin" class="size-[18px] text-amber" />Based in Madhavaram, serving all Chennai</li>
+          <li class="flex items-center gap-2"><Icon name="house" class="size-[18px] text-amber" />Home visits, same day when slots allow</li>
+        </ul>
+      </div>
+
+      <figure class="mx-auto w-[min(80%,400px)] lg:w-full">
+        <div class="relative">
+        <svg class="pointer-events-none absolute -inset-[9%] size-[118%] animate-spin-slow text-ink-2 will-change-transform" viewBox="0 0 300 300" aria-hidden="true">
+          <defs><path id="ring" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0" /></defs>
+          <text class="fill-current text-[16.5px] font-semibold"><textPath href="#ring" textLength="864" lengthAdjust="spacing">Front-load · Top-load · Semi-automatic · Home visits across Chennai · Diagnosis first · Your approval first ·</textPath></text>
+        </svg>
+        <div class="porthole">
+          <span class="porthole-hinge" aria-hidden="true"></span>
+          <div class="porthole-glass">
+            <Picture
+              src={heroImg}
+              formats={['avif', 'webp']} fallbackFormat="webp"
+              widths={[400, 640, 960]}
+              sizes="(min-width: 1024px) 420px, 76vw"
+              alt="Illustration of a technician repairing a top-load washing machine in a home kitchen"
+              class="size-full scale-[1.12] object-cover object-[64%_40%]"
+              pictureAttributes={{ class: "block size-full" }}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+        <p class="absolute -right-[6%] bottom-[4%] max-w-[64%] rounded-2xl bg-paper px-3.5 py-2.5 text-[.85rem] leading-snug shadow-[0_14px_30px_-16px_rgb(15_34_51/.5)]">
+          <b class="block text-base">Diagnosis first</b>You approve the estimate before any repair.
+        </p>
+        </div>
+        <figcaption class="mt-[13%] text-center text-[.78rem] text-ink-2">AI-generated illustration</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Faults -->
+  <Section id="services" title="What is your machine doing?" lede="Tell us the symptom when you call. These are the faults we fix most often, across all major brands and models.">
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.25fr_.75fr]">
+      <ul class="grid gap-2.5 sm:grid-cols-2">
+        {faults.map((f) => (
+          <li class="rv flex min-h-[68px] items-center gap-3.5 rounded-[18px] border border-line bg-paper px-4 py-3.5">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-suds"><Icon name={f.icon} class="size-[22px]" /></span>
+            <span><b class="block text-[1.06rem] leading-tight">{f.title}</b><span class="mt-0.5 block text-[.92rem] leading-snug text-ink-2">{f.text}</span></span>
+          </li>
+        ))}
+      </ul>
+      <figure class="rv relative hidden overflow-hidden rounded-[22px] lg:block lg:min-h-80">
+        <Picture src={motorImg} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800]} sizes="400px" alt="Illustration of a technician working on a washing machine motor" class="size-full object-cover" pictureAttributes={{ class: "block size-full" }} />
+        <figcaption class="absolute bottom-2.5 left-2.5 rounded-full bg-ink/80 px-2.5 py-1 text-[.74rem] text-cotton">AI-generated illustration</figcaption>
+      </figure>
+    </div>
+    <div class="mt-6 grid gap-3 sm:flex">
+      <a class="btn btn-call" href={tel}><Icon name="phone" />Describe the fault on a call</a>
+      <a class="btn btn-wa" href={waLink()} data-wa-open><Icon name="whatsapp" />Send it on WhatsApp</a>
+    </div>
+  </Section>
+
+  <!-- How a repair works -->
+  <section id="how" class="on-dark bg-ink py-16 text-cotton lg:py-24">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-7 lg:px-10">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <h2 class="text-[clamp(2rem,8vw,3.25rem)]">Know the cost before any work starts</h2>
+          <p class="mt-4 max-w-[34em] text-[clamp(1.06rem,3.6vw,1.2rem)] text-mist">Three steps, and you decide at each one.</p>
+        </div>
+        <figure class="rv relative overflow-hidden rounded-[22px]">
+          <Picture src={diagImg} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 540px, 92vw" alt="Illustration of a technician checking the back of a front-load washing machine with a torch" class="aspect-[16/10] w-full object-cover object-[50%_35%]" />
+          <figcaption class="absolute bottom-2.5 left-2.5 rounded-full bg-ink/80 px-2.5 py-1 text-[.74rem] text-cotton">AI-generated illustration</figcaption>
+        </figure>
+      </div>
+      <ol class="mt-8 grid gap-4 lg:grid-cols-3">
+        {steps.map((s, i) => (
+          <li class="rv grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-[22px] border border-ink-4 bg-ink-3 px-5 py-6 lg:grid-cols-1">
+            <span class="row-span-2 grid size-13 place-items-center rounded-full bg-marigold text-[1.4rem] font-extrabold text-ink lg:row-span-1 lg:mb-3" aria-hidden="true">{i + 1}</span>
+            <h3 class="self-center text-[1.3rem]"><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
+            <p class="text-mist">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Promises, as a receipt -->
+  <Section id="why" title="What we put in writing" lede="Transparent, consumer-first service. Every charge is confirmed with you before it happens.">
+    <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
+      <div class="rv receipt px-5 pt-7 pb-9 sm:px-7">
+        <div class="flex items-baseline justify-between gap-3 border-b-2 border-dashed border-line pb-3.5">
+          <b class="text-[1.15rem]">Your repair</b><span class="text-[.85rem] text-ink-2">{business.name}</span>
+        </div>
+        <ul>
+          {promises.map((p) => (
+            <li class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 border-b border-dashed border-line py-4 last:border-0">
+              <Icon name="check" class="row-span-2 mt-0.5 size-6 text-ok" />
+              <b class="text-[1.06rem]">{p.title}</b>
+              <span class="text-[.95rem] text-ink-2">{p.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figure class="rv relative overflow-hidden rounded-[22px]">
+        <Picture src={approveImg} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 540px, 92vw" alt="Illustration of a technician with a tool bag beside a front-load washing machine while the homeowner stands nearby" class="aspect-[4/3] w-full object-cover object-[50%_45%] lg:aspect-[4/5]" />
+        <figcaption class="absolute bottom-2.5 left-2.5 rounded-full bg-ink/80 px-2.5 py-1 text-[.74rem] text-cotton">AI-generated illustration</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- Machine types -->
+  <Section title="Every type of washing machine" lede="Repairs are done at your home, wherever you are in Chennai. Call or WhatsApp us about yours." tone="paper">
+    <MachineTypes />
+  </Section>
+
+  <!-- Business details -->
+  <Section id="contact" title="A registered local business" lede="An independent, Udyam-registered repair business based in Madhavaram.">
+    <BusinessBento />
+  </Section>
+
+  <FinalCta />
+</Layout>
