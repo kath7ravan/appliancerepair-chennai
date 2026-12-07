@@ -38,12 +38,11 @@ const promises = [
 const types = [
   { icon: 'front', label: 'Front-load' },
   { icon: 'top', label: 'Top-load' },
-  { icon: 'semi', label: 'Semi-automatic' },
 ] as const;
 ---
 <Layout
   title="Washing Machine Repair in Chennai at Home | Appliance Repair Chennai"
-  description="Washing machine repair at your home across Chennai. Front-load, top-load and semi-automatic. Diagnosis first, and no repair starts until you approve the estimate. Call +91 74484 15515."
+  description="Washing machine repair at your home across Chennai. Front-load and top-load. Diagnosis first, and no repair starts until you approve the estimate. Call +91 74484 15515."
   schema
 >
   <!-- Hero -->
@@ -55,7 +54,7 @@ const types = [
           Washing machine repair at your doorstep in Chennai
         </h1>
         <p class="mt-5 max-w-[34em] text-[clamp(1.06rem,3.6vw,1.25rem)] text-ink-2">
-          Front-load, top-load and semi-automatic machines. We find the fault first, share the estimate, and start work only after you say yes.
+          Front-load and top-load machines. We find the fault first, share the estimate, and start work only after you say yes.
         </p>
         <div class="mt-7 grid gap-3 sm:flex sm:flex-wrap">
           <a class="btn btn-call" href={tel} data-hero-cta><Icon name="phone" />Call {business.phoneDisplay}</a>
@@ -72,7 +71,7 @@ const types = [
         <div class="relative">
         <svg class="pointer-events-none absolute -inset-[9%] size-[118%] animate-spin-slow text-ink-2 will-change-transform" viewBox="0 0 300 300" aria-hidden="true">
           <defs><path id="ring" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0" /></defs>
-          <text class="fill-current text-[16.5px] font-semibold"><textPath href="#ring" textLength="864" lengthAdjust="spacing">Front-load · Top-load · Semi-automatic · Home visits across Chennai · Diagnosis first · Your approval first ·</textPath></text>
+          <text class="fill-current text-[16.5px] font-semibold"><textPath href="#ring" textLength="864" lengthAdjust="spacing">Front-load · Top-load · Home visits across Chennai · Diagnosis first · Your approval first · Call or WhatsApp ·</textPath></text>
         </svg>
         <div class="porthole">
           <span class="porthole-hinge" aria-hidden="true"></span>
@@ -171,7 +170,7 @@ const types = [
   </Section>
 
   <!-- Machine types -->
-  <Section title="Every type of washing machine" lede="Repairs are done at your home, wherever you are in Chennai. Call or WhatsApp us about yours." tone="paper">
+  <Section id="types" title="Front-load and top-load machines" lede="Repairs are done at your home, wherever you are in Chennai. Call or WhatsApp us about yours." tone="paper">
     <MachineTypes />
   </Section>
 

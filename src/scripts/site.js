@@ -53,9 +53,8 @@
       sheet.showModal();
     });
     sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close('close'); });
-    sheet.addEventListener('close', function () {
-      if (sheet.returnValue !== 'send') return;
-      sheet.returnValue = '';
+    document.getElementById('wa-form').addEventListener('submit', function (e) {
+      if (!e.submitter || e.submitter.value !== 'send') return;
       var f = document.getElementById('wa-form').elements;
       var area = f.area.value.trim();
       var text = 'Hi, I need my washing machine repaired.\nProblem: ' + f.fault.value + (area ? '\nArea: ' + area : '');
@@ -132,6 +131,8 @@
       ].join('\r\n');
       var subject = 'Washing machine repair request – ' + f.area.value;
       var email = form.dataset.email;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'email_enquiry', link_location: 'contact_form' });
       window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       var msg = document.getElementById('enquiry-msg');
       if (msg) {

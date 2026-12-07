@@ -4,7 +4,6 @@ import { tel, waLink } from '../data/business';
 const types = [
   { key: 'front', label: 'Front-load', text: 'Loads through a round door at the front.' },
   { key: 'top', label: 'Top-load', text: 'Loads through a lid on top.' },
-  { key: 'semi', label: 'Semi-automatic', text: 'Separate wash and spin tubs, side by side.' },
 ];
 const others = [
   { label: 'Air conditioners', d: 'M12 2v20M4.9 6l14.2 12M4.9 18 19.1 6M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5' },
@@ -14,7 +13,7 @@ const others = [
   { label: 'Microwaves', d: 'M3 6h18v12H3zM15 6v12M6 9h6v6H6zM18 10v.01M18 13v.01' },
 ];
 ---
-<ul class="mt-8 grid gap-3 sm:grid-cols-3">
+<ul class="mt-8 grid gap-3 sm:grid-cols-2">
   {types.map((t) => (
     <li class="rv mt-card group relative flex flex-col overflow-hidden rounded-[24px] border border-line bg-cotton p-5 sm:p-6">
       <span class="mt-glow pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-suds" aria-hidden="true"></span>
@@ -30,14 +29,6 @@ const others = [
           <path d="M16 36h64" stroke="#0F2233" stroke-width="3.5" /><circle cx="68" cy="29" r="2.6" fill="#0F2233" />
           <g class="mt-lid"><rect x="20" y="12" width="56" height="10" rx="4" fill="#DCEAF3" stroke="#0F2233" stroke-width="3.5" /></g>
           <g class="mt-lines"><path d="M28 50h40M28 60h40M28 70h26" stroke="#3B82B8" stroke-width="4" stroke-linecap="round" /></g>
-        </>)}
-        {t.key === 'semi' && (<>
-          <rect x="8" y="26" width="80" height="62" rx="10" fill="#fff" stroke="#0F2233" stroke-width="3.5" />
-          <path d="M48 26v62" stroke="#0F2233" stroke-width="3.5" />
-          <g class="mt-tub"><ellipse cx="28" cy="26" rx="13" ry="5" fill="#DCEAF3" stroke="#0F2233" stroke-width="3.5" /></g>
-          <g class="mt-tub b2"><ellipse cx="68" cy="26" rx="13" ry="5" fill="#DCEAF3" stroke="#0F2233" stroke-width="3.5" /></g>
-          <circle cx="28" cy="46" r="3.5" fill="#F4B52E" /><circle cx="68" cy="46" r="3.5" fill="#3B82B8" />
-          <path d="M18 70h20M58 70h20" stroke="#3B82B8" stroke-width="4" stroke-linecap="round" />
         </>)}
       </svg>
       <h3 class="relative mt-4 text-[1.35rem]">{t.label}</h3>
